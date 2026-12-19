@@ -19,12 +19,12 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <meta name="description" content="Grativendas: cardápio digital, pedidos online e mesa digital para o seu comércio.">
 
   <!-- iOS meta tags & icons -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="aplicativo_final">
+  <meta name="apple-mobile-web-app-title" content="Grativendas">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- google_sign_in -->
@@ -37,17 +37,17 @@
   <link rel="manifest" href="manifest.json">
 
   <!-- SHA256 necessário para QZ Tray -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha256/0.11.1/sha256.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/js-sha256/0.11.1/sha256.min.js"></script>
 
   <!-- RSVP.js -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/rsvp/4.8.5/rsvp.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/rsvp/4.8.5/rsvp.min.js"></script>
 
   <!-- QZ Tray -->
-  <script src="https://cdn.jsdelivr.net/npm/qz-tray@2.1.0/qz-tray.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qz-tray@2.1.0/qz-tray.js"></script>
 
   <script>
     // The value below is injected by flutter build, do not touch.
-    const serviceWorkerVersion = "1278746326";
+    const serviceWorkerVersion = "2021952165";
   </script>
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
@@ -55,9 +55,32 @@
   <!-- Croppie -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.css" />
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/croppie/2.6.5/croppie.min.js"></script>
+  <!-- Indicador de carregamento: o app web leva alguns segundos para baixar
+       em celulares mais lentos; sem isto a tela ficava toda branca. -->
+  <style>
+    #app-loading { position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; background: #ffffff; z-index: 9999;
+      transition: opacity .25s ease; }
+    #app-loading img { width: 96px; height: 96px; }
+    #app-loading .spinner { margin-top: 20px; width: 32px; height: 32px; border-radius: 50%;
+      border: 3px solid #e0e0e0; border-top-color: #1b2a7a; animation: app-spin .8s linear infinite; }
+    @keyframes app-spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
+  <div id="app-loading"><img src="icons/Icon-192.png" alt=""><div class="spinner"></div></div>
+  <script>
+    function hideAppLoading() {
+      var el = document.getElementById('app-loading');
+      if (!el) return;
+      el.style.opacity = '0';
+      setTimeout(function () { el.remove(); }, 300);
+    }
+    window.addEventListener('flutter-first-frame', hideAppLoading);
+    // Segurança: nunca deixa o indicador por cima do app.
+    setTimeout(hideAppLoading, 20000);
+  </script>
   <!-- Conteúdo SEO para AdSense + Google -->
   <div id="seo-content" style="display: none;">
     <h1>Grativendas — Crie sua loja online e venda delivery</h1>
@@ -104,31 +127,29 @@
     });
   </script>
 
-  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-analytics-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-functions-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-messaging-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-storage-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-database-compat.js"></script>
+  <!-- Só o Google Analytics usa o SDK "compat": os plugins do Flutter carregam
+       o Firebase por conta própria. Antes 9 scripts (o Firestore duas vezes)
+       eram baixados em sequência e atrasavam a abertura do site. -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.11.0/firebase-analytics-compat.js"></script>
 
   <script>
-  var firebaseConfig = {
-    apiKey: "AIzaSyDohY99NlL3iTKm_M_ICkW1jFlK-kxBqHU",
-    authDomain: "aplicativo-final-6112a.firebaseapp.com",
-    databaseURL: "https://aplicativo-final-6112a-default-rtdb.firebaseio.com",
-    projectId: "aplicativo-final-6112a",
-    storageBucket: "aplicativo-final-6112a.appspot.com",
-    messagingSenderId: "426079397799",
-    appId: "1:426079397799:web:f59643e2db2c117d6bf882",
-    measurementId: "G-245TBT40S2"
-  };
-
-  // Initialize Firebase
-  firebase.initializeApp(firebaseConfig);
-  firebase.analytics();
+  window.addEventListener('load', function () {
+    try {
+      var firebaseConfig = {
+        apiKey: "AIzaSyDohY99NlL3iTKm_M_ICkW1jFlK-kxBqHU",
+        authDomain: "aplicativo-final-6112a.firebaseapp.com",
+        databaseURL: "https://aplicativo-final-6112a-default-rtdb.firebaseio.com",
+        projectId: "aplicativo-final-6112a",
+        storageBucket: "aplicativo-final-6112a.appspot.com",
+        messagingSenderId: "426079397799",
+        appId: "1:426079397799:web:f59643e2db2c117d6bf882",
+        measurementId: "G-245TBT40S2"
+      };
+      firebase.initializeApp(firebaseConfig);
+      firebase.analytics();
+    } catch (e) { console.warn("Analytics indisponível", e); }
+  });
   </script>
 
 </body>
