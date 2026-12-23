@@ -1,5 +1,5 @@
-importScripts("https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js");
-importScripts("https://www.gstatic.com/firebasejs/8.10.0/firebase-messaging.js");
+importScripts("https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js");
+importScripts("https://www.gstatic.com/firebasejs/10.11.0/firebase-messaging-compat.js");
 
 firebase.initializeApp({
   apiKey: "AIzaSyDohY99NlL3iTKm_M_ICkW1jFlK-kxBqHU",
@@ -12,9 +12,7 @@ firebase.initializeApp({
   measurementId: "G-245TBT40S2",
 });
 
-const messaging = firebase.messaging();
+firebase.messaging();
 
-// Optional:
-messaging.onBackgroundMessage((message) => {
-  console.log("onBackgroundMessage", message);
-});
+// Com o site fechado, o próprio Firebase mostra a notificação e abre o link
+// dela ao tocar; não precisa de código aqui.

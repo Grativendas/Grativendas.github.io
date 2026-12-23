@@ -36,18 +36,13 @@
   <title>Grativendas</title>
   <link rel="manifest" href="manifest.json">
 
-  <!-- SHA256 necessário para QZ Tray -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/js-sha256/0.11.1/sha256.min.js"></script>
-
-  <!-- RSVP.js -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/rsvp/4.8.5/rsvp.min.js"></script>
-
   <!-- QZ Tray -->
   <script defer src="https://cdn.jsdelivr.net/npm/qz-tray@2.1.0/qz-tray.js"></script>
+  <script defer src="impressao.js"></script>
 
   <script>
     // The value below is injected by flutter build, do not touch.
-    const serviceWorkerVersion = "2021952165";
+    const serviceWorkerVersion = "3265590067";
   </script>
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
@@ -153,11 +148,6 @@
   </script>
 
 </body>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function () {
-        navigator.serviceWorker.register("/firebase-messaging-sw.js");
-      });
-    }
-  </script>
+  <!-- O Firebase registra firebase-messaging-sw.js sozinho, em um endereço
+       próprio. Registrar aqui também disputava o lugar do worker do Flutter. -->
 </html>
